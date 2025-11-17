@@ -10,6 +10,8 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
 const { connectDB, createIndexes } = require('./config/db');
 const { initializeSocket } = require('./config/socket');
+const disputeModule = require('./dispute.index');
+app.use('/api', disputeModule.router);
 
 // Initialize Express app
 const app = express();
